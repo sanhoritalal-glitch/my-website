@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة طلال</title>
+<style>
+body { background: #0f0f0f; color: white; text-align: center; font-family: sans-serif; padding: 20px; }
+.box { background: #1e1e1e; border: 2px solid #ff2d55; border-radius: 20px; padding: 25px; max-width: 400px; margin: auto; box-shadow: 0 0 20px #ff2d55; }
+h1 { color: #ffcc00; }
+input { padding: 12px; font-size: 20px; border-radius: 10px; border: none; text-align: center; width: 120px; }
+button { background: #ff2d55; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 10px; margin-top: 10px; }
+#نتيجة { font-size: 20px; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎮 لعبة تخمين الرقم</h1>
+<p>انا فكرت في رقم من 1 لـ 10<br>بتقدر تجيبو؟ 😎</p>
+<input type="number" id="تخمين" placeholder="اكتب رقم">
+<br>
+<button onclick="جرب()">جرب حظك 🔥</button>
+<p id="نتيجة">يلا ابدا...</p>
+<p>عمل طلال 👑</p>
+</div>
+<script>
+let رقم_سري = Math.floor(Math.random() * 10) + 1;
+let محاولات = 0;
+function جرب() {
+  let تخمين = document.getElementById("تخمين").value;
+  محاولات++;
+  let نتيجه = document.getElementById("نتيجة");
+  if (تخمين == رقم_سري) {
+    نتيجه.innerHTML = "واااو جبته في " + محاولات + " محاولة! انت خطير 🔥🎉";
+    نتيجه.style.color = "#00ff88";
+  } else if (تخمين > رقم_سري) {
+    نتيجه.innerHTML = "كتير، نقص شوية 👇";
+    نتيجه.style.color = "#ffcc00";
+  } else {
+    نتيجه.innerHTML = "بسيط، زيد شوية 👆";
+    نتيجه.style.color = "#ffcc00";
+  }
+}
+</script>
+</body>
+</html>
