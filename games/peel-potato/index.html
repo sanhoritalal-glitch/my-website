@@ -11,6 +11,7 @@ body{background:#1a0f02;color:#fff;text-align:center;font-family:sans-serif}
 .card{background:#fff;color:#222;border-radius:18px;padding:12px;display:inline-block;min-width:110px;margin:5px}
 button{border:none;border-radius:999px;padding:13px 20px;font-weight:900;font-size:16px;cursor:pointer}
 #peelBtn{background:#ff9d00;color:#fff;width:280px;font-size:20px}
+a.back{color:#ffd84d;text-decoration:none;display:inline-block;margin-top:16px}
 </style>
 </head>
 <body>
@@ -25,6 +26,8 @@ button{border:none;border-radius:999px;padding:13px 20px;font-weight:900;font-si
 <button id="b2" onclick="buy(200,3,'b2')">⚡ كهربائي - 200</button>
 <br><br>
 <button onclick="resetGame()" style="background:#444;color:#fff">🔄 إعادة من جديد</button>
+<br>
+<a class="back" href="../../">← العودة للصفحة الرئيسية</a>
 <script>
 var coins=0, peeled=0, perClick=1, level=1, best=0, bought={};
 function load(){ try{ var s=JSON.parse(localStorage.getItem('peelPotato')); if(s){ coins=s.coins||0; peeled=s.peeled||0; perClick=s.perClick||1; level=s.level||1; best=s.best||0; bought=s.bought||{}; } }catch(e){} }
