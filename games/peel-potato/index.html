@@ -21,14 +21,20 @@ button{border:none;border-radius:999px;padding:13px 20px;font-weight:900;font-si
 <div><div class="card"><b id="count">0</b><small>قشرتها</small></div><div class="card"><b id="perClick">1</b><small>قوة القشرة</small></div></div>
 <br><button id="peelBtn" onclick="peel()">قشرررر 🥔✨</button>
 <br><br>
-<button onclick="buy(50,1,this)">🔪 مقشر حديد - 50</button>
-<button onclick="buy(200,3,this)">⚡ كهربائي - 200</button>
+<button id="b1" onclick="buy(50,1,'b1')">🔪 مقشر حديد - 50</button>
+<button id="b2" onclick="buy(200,3,'b2')">⚡ كهربائي - 200</button>
+<br><br>
+<button onclick="resetGame()" style="background:#444;color:#fff">🔄 إعادة من جديد</button>
 <script>
-var coins=0, peeled=0, perClick=1, level=1, best=0;
+var coins=0, peeled=0, perClick=1, level=1, best=0, bought={};
+function load(){ try{ var s=JSON.parse(localStorage.getItem('peelPotato')); if(s){ coins=s.coins||0; peeled=s.peeled||0; perClick=s.perClick||1; level=s.level||1; best=s.best||0; bought=s.bought||{}; } }catch(e){} }
+function save(){ try{ localStorage.setItem('peelPotato', JSON.stringify({coins:coins,peeled:peeled,perClick:perClick,level:level,best:best,bought:bought})); }catch(e){} }
 function playSound(){ try{ var c=new (window.AudioContext||window.webkitAudioContext)(); var o=c.createOscillator(); var g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=500; g.gain.value=0.2; o.start(); o.stop(c.currentTime+0.08);}catch(e){} }
-function update(){ document.getElementById('coins').innerText=coins; document.getElementById('count').innerText=peeled; document.getElementById('level').innerText=level; document.getElementById('perClick').innerText=perClick; document.getElementById('best').innerText=best; }
-function peel(){ playSound(); coins+=perClick; peeled+=1; if(peeled>best) best=peeled; if(peeled%10==0){ level+=1; document.getElementById('msg').innerText='مستوى جديد! 🎉'; } else { document.getElementById('msg').innerText='أيوااا كدا! 🔥'; } update(); }
-function buy(cost,power,btn){ if(coins>=cost){ coins-=cost; perClick+=power; playSound(); btn.disabled=true; btn.innerText='تم ✅'; update(); } else { document.getElementById('msg').innerText='كوينزك ما كافية!'; } }
+function update(){ document.getElementById('coins').innerText=coins; document.getElementById('count').innerText=peeled; document.getElementById('level').innerText=level; document.getElementById('perClick').innerText=perClick; document.getElementById('best').innerText=best; ['b1','b2'].forEach(function(id){ var b=document.getElementById(id); if(b && bought[id]){ b.disabled=true; b.innerText='تم ✅'; } }); }
+function peel(){ playSound(); coins+=perClick; peeled+=1; if(peeled>best) best=peeled; if(peeled%10==0){ level+=1; document.getElementById('msg').innerText='مستوى جديد! 🎉'; } else { document.getElementById('msg').innerText='أيوااا كدا! 🔥'; } update(); save(); }
+function buy(cost,power,id){ if(bought[id]) return; if(coins>=cost){ coins-=cost; perClick+=power; bought[id]=true; playSound(); document.getElementById(id).disabled=true; document.getElementById(id).innerText='تم ✅'; update(); save(); } else { document.getElementById('msg').innerText='كوينزك ما كافية!'; } }
+function resetGame(){ if(confirm('متأكد تمسح كل شيء وتبدأ من جديد؟')){ localStorage.removeItem('peelPotato'); location.reload(); } }
+load(); update();
 </script>
 </body>
 </html>
