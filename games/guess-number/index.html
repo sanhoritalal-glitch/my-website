@@ -3,15 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لعبة تخمين الرقم</title>
+<title>لعبة تخمين الرقم - ألعاب طلال</title>
+<meta name="description" content="لعبة تخمين الرقم من 1 لـ 10 — جربه في أقل محاولة ممكنة وتحدى أصحابك!">
+<meta property="og:title" content="🎮 لعبة تخمين الرقم">
+<meta property="og:description" content="فكرت في رقم من 1 لـ 10.. تقدر تجيبه في كم محاولة؟">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sanhoritalal-glitch.github.io/my-website/games/guess-number/">
+<meta name="theme-color" content="#0f0f0f">
 <style>
 body { background: #0f0f0f; color: white; text-align: center; font-family: sans-serif; padding: 20px; }
 .box { background: #1e1e1e; border: 2px solid #ff2d55; border-radius: 20px; padding: 25px; max-width: 400px; margin: auto; box-shadow: 0 0 20px #ff2d55; }
 h1 { color: #ffcc00; }
 input { padding: 12px; font-size: 20px; border-radius: 10px; border: none; text-align: center; width: 120px; }
-button { background: #ff2d55; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 10px; margin-top: 10px; }
+button { background: #ff2d55; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 10px; margin-top: 10px; cursor: pointer; }
 #نتيجة { font-size: 20px; margin-top: 15px; }
 a.back { color: #ffcc00; text-decoration: none; display: inline-block; margin-top: 20px; }
+.share button { background: #25d366; font-size: 15px; padding: 10px 20px; display: none; }
+.best { font-size: 13px; color: #9a9a9a; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -22,19 +30,29 @@ a.back { color: #ffcc00; text-decoration: none; display: inline-block; margin-to
 <br>
 <button onclick="جرب()">جرب حظك 🔥</button>
 <p id="نتيجة">يلا ابدا...</p>
+<p class="best">🏆 أفضل نتيجة: <span id="best">—</span></p>
+<div class="share"><button id="shareBtn" onclick="شارك()">📢 شارك نتيجتك</button></div>
 <p>عمل طلال 👑</p>
 </div>
 <a class="back" href="../../">← العودة للصفحة الرئيسية</a>
 <script>
 let رقم_سري = Math.floor(Math.random() * 10) + 1;
 let محاولات = 0;
+let خلصت = false;
+function loadBest(){ try{ var b = localStorage.getItem('guessBest'); if(b){ document.getElementById('best').innerText = b; } }catch(e){} }
+function saveBest(){ try{ var cur = parseInt(localStorage.getItem('guessBest')); if(!cur || محاولات < cur){ localStorage.setItem('guessBest', محاولات); document.getElementById('best').innerText = محاولات; } }catch(e){} }
 function جرب() {
+  if (خلصت) return;
   let تخمين = document.getElementById("تخمين").value;
+  if (تخمين === "") return;
   محاولات++;
   let نتيجه = document.getElementById("نتيجة");
   if (تخمين == رقم_سري) {
+    خلصت = true;
     نتيجه.innerHTML = "واااو جبته في " + محاولات + " محاولة! انت خطير 🔥🎉";
     نتيجه.style.color = "#00ff88";
+    saveBest();
+    document.getElementById('shareBtn').style.display = 'inline-block';
   } else if (تخمين > رقم_سري) {
     نتيجه.innerHTML = "كتير، نقص شوية 👇";
     نتيجه.style.color = "#ffcc00";
@@ -43,6 +61,13 @@ function جرب() {
     نتيجه.style.color = "#ffcc00";
   }
 }
+function شارك(){
+  var url = 'https://sanhoritalal-glitch.github.io/my-website/games/guess-number/';
+  var msg = 'جبت الرقم في ' + محاولات + ' محاولة 🎯 تقدر تجيبه أنت في كم؟ ' + url;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+loadBest();
+fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/guess-plays').catch(function(){});
 </script>
 </body>
 </html>
