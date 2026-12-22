@@ -39,7 +39,7 @@ button{flex:1;border:none;padding:13px;border-radius:14px;font-size:16px;font-we
 <div class="top"><div class="logo">🎨 رتب <span>الألوان</span></div><div class="pill">🏆 سنهوري</div></div>
 <div class="score-box"><div><small>المرحلة</small><b id="level">1</b></div><div><small>النقاط</small><b id="score">0</b></div><div><small>الحركات</small><b id="moves">0</b></div></div>
 <div id="msg">دوس على أنبوب، بعدين دوس على أنبوب تاني! 🎯</div>
-<div id="tubes"></div>
+<div id="tubes" onclick="onTubeClick(event)"></div>
 
 <div class="btns"><button class="btn-undo" onclick="undo()">↩ تراجع</button><button class="btn-new" onclick="newGame()">🔄 مرحلة جديدة</button></div>
 <button class="btn-add" onclick="addTube()">➕ أنبوب إضافي</button>
@@ -49,13 +49,16 @@ button{flex:1;border:none;padding:13px;border-radius:14px;font-size:16px;font-we
 
 <script>
 var COLORS = ['#FF4D6D','#FFD700','#00C9A7','#4D96FF','#9B5DE5'];
-var tubes = [], selected = -1, moves = 0, score = 0, level = 1, history = [];
+var tubes = [];
+var selected = -1;
+var moves = 0, score = 0, level = 1, history = [];
 var soundOn = true, audioCtx = null;
+var lastTap = 0;
 var SITE = 'https://sanhoritalal-glitch.github.io/my-website/games/color-sort/';
 
 function say(t){ document.getElementById('msg').innerText = t; }
 
-function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
 function clink(freq, delay){
   if(!soundOn) return;
   try{
@@ -70,81 +73,99 @@ function soundSelect(){ clink(2800, 0); }
 function soundMove(){ clink(3200, 0); clink(2400, 0.07); clink(3600, 0.14); clink(2100, 0.22); }
 function soundWin(){ clink(2800, 0); clink(3400, 0.12); clink(2600, 0.24); clink(3800, 0.36); clink(4200, 0.5); }
 
-function render(){
+function sameColor(arr){ for(var k = 1; k < arr.length; k++){ if(arr[k] !== arr[0]) return false; } return true; }
+
+/* ===== اللعبة ===== */
+function makePuzzle(){
+  var pool = [];
+  for(var c = 0; c < COLORS.length; c++){ for(var n = 0; n < 4; n++) pool.push(COLORS[c]); }
+  for(var i = pool.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  tubes = [];
+  for(var t = 0; t < 5; t++) tubes.push(pool.slice(t * 4, t * 4 + 4));
+  tubes.push([]);
+  tubes.push([]);
+}
+
+function draw(){
   var box = document.getElementById('tubes');
   box.innerHTML = '';
   for(var i = 0; i < tubes.length; i++){
-    var d = document.createElement('div');
-    d.className = 'tube' + (i === selected ? ' selected' : '');
-    d.setAttribute('data-i', i);
+    var tube = document.createElement('div');
+    tube.className = 'tube' + (i === selected ? ' selected' : '');
+    tube.setAttribute('data-i', i);
     for(var j = 0; j < tubes[i].length; j++){
-      var c = document.createElement('div');
-      c.className = 'color';
-      c.style.background = tubes[i][j];
-      d.appendChild(c);
+      var ball = document.createElement('div');
+      ball.className = 'color';
+      ball.style.background = tubes[i][j];
+      tube.appendChild(ball);
     }
-    box.appendChild(d);
+    box.appendChild(tube);
   }
   document.getElementById('level').innerText = level;
   document.getElementById('score').innerText = score;
   document.getElementById('moves').innerText = moves;
 }
 
-function newGame(){
-  level++;
-  makePuzzle();
-  moves = 0; history = []; selected = -1;
-  say('مرحلة جديدة! رتب الألوان 🎯');
-  render();
-}
-function nextLevel(){ document.getElementById('win').classList.remove('show'); newGame(); }
-
-function makePuzzle(){
-  var pool = [];
-  for(var c = 0; c < COLORS.length; c++) for(var n = 0; n < 4; n++) pool.push(COLORS[c]);
-  for(var i = pool.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
-  tubes = [];
-  for(var t = 0; t < 5; t++) tubes.push(pool.slice(t * 4, t * 4 + 4));
-  tubes.push([]); tubes.push([]);
+/* الضغط على الأنابيب: نحدد الأنبوب من العنصر اللي انضغط */
+function onTubeClick(e){
+  var el = e.target;
+  while(el && el !== document.getElementById('tubes') && el.className.indexOf('tube') === -1) el = el.parentNode;
+  if(!el || el === document.getElementById('tubes')) return;
+  var idx = parseInt(el.getAttribute('data-i'), 10);
+  if(isNaN(idx)) return;
+  var now = Date.now();
+  if(now - lastTap < 150) return;  /* منع الضغطة المزدوجة */
+  lastTap = now;
+  tapTube(idx);
 }
 
-function snapshot(){ return JSON.stringify(tubes); }
-function restore(s){ tubes = JSON.parse(s); }
+function tapTube(i){
+  try { getAudio(); } catch(err) {}
 
-function sameColor(arr){ for(var k = 1; k < arr.length; k++) if(arr[k] !== arr[0]) return false; return true; }
-
-function clickTube(i){
-  if(isNaN(i) || i < 0 || i >= tubes.length) return;
-  try { getAudio(); } catch(e) {}
+  /* ما في أنبوب مختار: نختار */
   if(selected === -1){
     if(tubes[i].length === 0){ say('الأنبوب فاضي — اختر أنبوب فيه ألوان'); return; }
     if(tubes[i].length === 4 && sameColor(tubes[i])){ say('الأنبوب ده مرتب خلاص ✅'); return; }
-    selected = i; render(); soundSelect();
+    selected = i;
+    draw();
+    soundSelect();
     say('اخترت الأنبوب — دوس على أنبوب تاني');
     return;
   }
-  if(selected === i){ selected = -1; render(); say('ألغينا الاختيار'); return; }
-  var from = tubes[selected], to = tubes[i];
-  if(from.length === 0){ selected = -1; render(); return; }
-  if(to.length === 4){ clink(900, 0); selected = i; render(); say('الأنبوب ده مليان — اختر أنبوب تاني'); return; }
-  var top = from[from.length - 1];
-  if(to.length > 0 && to[to.length - 1] !== top){ clink(900, 0); selected = i; render(); say('ما ينفع: اللون لازم يطابق اللي فوق أو يكون الأنبوب فاضي'); return; }
+
+  /* ضغط على نفس الأنبوب: نلغي الاختيار */
+  if(selected === i){
+    selected = -1; draw(); say('ألغينا الاختيار'); return;
+  }
+
+  var from = tubes[selected];
+  var to = tubes[i];
+
+  if(from.length === 0){ selected = -1; draw(); return; }
+
+  if(to.length === 4){ clink(900, 0); selected = i; draw(); say('الأنبوب ده مليان — اختر أنبوب تاني'); return; }
+
+  var topColor = from[from.length - 1];
+  if(to.length > 0 && to[to.length - 1] !== topColor){ clink(900, 0); selected = i; draw(); say('ما ينفع: اللون لازم يطابق اللي فوق أو يكون الأنبوب فاضي'); return; }
+
+  /* نحسب كم لون متساوي فوق ونحطهم في التاني */
   var count = 1;
-  for(var k = from.length - 2; k >= 0 && from[k] === top; k--) count++;
+  for(var k = from.length - 2; k >= 0; k--){ if(from[k] === topColor) count++; else break; }
   var space = 4 - to.length;
   var mv = Math.min(count, space);
-  history.push(snapshot());
-  for(var m = 0; m < mv; m++) to.push(from.pop());
-  selected = -1; moves++;
-  soundMove(); render(); say('نقلنا ' + mv + ' 🎯'); checkWin();
-}
 
-function undo(){
-  if(history.length === 0){ say('ما في حركة للرجوع ليها'); return; }
-  restore(history.pop());
-  moves = Math.max(0, moves - 1); selected = -1;
-  say('تراجعنا حركة ↩');
-  render();
+  history.push(JSON.stringify(tubes));
+  for(var m = 0; m < mv; m++){ to.push(from.pop()); }
+
+  selected = -1;
+  moves++;
+  soundMove();
+  draw();
+  say('نقلنا ' + mv + ' 🎯');
+  checkWin();
 }
 
 function checkWin(){
@@ -158,25 +179,47 @@ function checkWin(){
     score += 150;
     document.getElementById('winText').innerText = 'خلصت المرحلة ' + level + ' في ' + moves + ' حركة';
     document.getElementById('win').classList.add('show');
-    soundWin(); render();
+    soundWin();
+    draw();
   }
 }
 
-function addTube(){ history.push(snapshot()); tubes.push([]); selected = -1; soundMove(); render(); say('زدنا أنبوب فاضي 🫙'); }
+function newGame(){
+  level++;
+  makePuzzle();
+  moves = 0; history = []; selected = -1;
+  document.getElementById('win').classList.remove('show');
+  say('مرحلة جديدة! رتب الألوان 🎯');
+  draw();
+}
+
+function nextLevel(){ newGame(); }
+
+function undo(){
+  if(history.length === 0){ say('ما في حركة للرجوع ليها'); return; }
+  tubes = JSON.parse(history.pop());
+  if(moves > 0) moves--;
+  selected = -1;
+  say('تراجعنا حركة ↩');
+  draw();
+}
+
+function addTube(){
+  history.push(JSON.stringify(tubes));
+  tubes.push([]);
+  selected = -1;
+  soundMove();
+  draw();
+  say('زدنا أنبوب فاضي 🫙');
+}
 
 function shareWin(){
   var msg = 'رتبت الألوان المرحلة ' + level + ' في ' + moves + ' حركة 🎨🔥 تقدر تغلبني؟ ' + SITE;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 
-// نقر واحد على الحاوية كلها (توكيل) — أضمن على الموبايل من ربط كل أنبوب لوحده
-document.getElementById('tubes').addEventListener('click', function(e){
-  var t = e.target;
-  while(t && t !== this && !(t.classList && t.classList.contains('tube'))) t = t.parentNode;
-  if(t && t !== this && t.getAttribute) clickTube(parseInt(t.getAttribute('data-i'), 10));
-});
-
-makePuzzle(); render();
+makePuzzle();
+draw();
 fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/color-sort-plays').catch(function(){});
 </script>
 </body>
