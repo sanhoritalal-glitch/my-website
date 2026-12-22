@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ألعاب طلال 🎮</title>
+<meta name="description" content="ألعاب طلال — ألعاب مجانية تلعبها مباشرة من المتصفح: تخمين الرقم وقشر البطاطس. العب، اجمع الكوينز وتحدى أصحابك!">
+<meta property="og:title" content="ألعاب طلال 🎮">
+<meta property="og:description" content="العب تخمين الرقم وقشر البطاطس مجاناً من المتصفح — وتحدى أصحابك!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sanhoritalal-glitch.github.io/my-website/">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#12002b">
 <style>
 * { box-sizing: border-box; }
 body {
@@ -13,12 +21,13 @@ body {
   padding: 28px 16px 40px; text-align: center;
 }
 @keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-header { margin-bottom: 26px; }
+header { margin-bottom: 22px; }
 h1 {
   font-size: 34px; margin: 0 0 6px; color: #ffd84d;
   text-shadow: 0 0 18px rgba(255,216,77,.6);
 }
 .sub { color: #cfd6ff; font-size: 15px; }
+.stats { margin-top: 10px; font-size: 13px; color: #9fb0d8; }
 .grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 18px; max-width: 760px; margin: 0 auto;
@@ -42,7 +51,16 @@ h1 {
 }
 .card.pink .play { background: linear-gradient(90deg, #ff2d55, #ff7aa2); color: #fff; box-shadow: 0 6px 18px rgba(255,45,85,.4); }
 .card.pink:hover, .card.pink:active { border-color: #ff7aa2; }
-footer { margin-top: 30px; color: #9fb0d8; font-size: 13px; }
+.share { margin: 26px auto 0; max-width: 760px; }
+.share h3 { font-size: 17px; color: #ffd84d; margin: 0 0 10px; }
+.share button {
+  border: none; cursor: pointer; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 15px;
+  margin: 5px; color: #fff; background: #25d366;
+}
+.share button.copy { background: #3b4a6b; }
+.share button.wa { background: #25d366; }
+.share button.more { background: #5b46c9; }
+footer { margin-top: 28px; color: #9fb0d8; font-size: 13px; }
 footer span { color: #ffd84d; }
 </style>
 </head>
@@ -50,6 +68,7 @@ footer span { color: #ffd84d; }
 <header>
   <h1>🎮 ألعاب طلال</h1>
   <div class="sub">اختر لعبتك وابدأ اللعب 🔥</div>
+  <div class="stats">👀 <span id="views">...</span> زائر للصفحة</div>
 </header>
 <div class="grid">
   <a class="card pink" href="games/guess-number/">
@@ -65,6 +84,20 @@ footer span { color: #ffd84d; }
     <span class="play">العب الآن</span>
   </a>
 </div>
+<div class="share">
+  <h3>📢 عجبك الموقع؟ شاركه مع أصحابك</h3>
+  <button class="wa" onclick="shareWhatsApp()">واتساب</button>
+  <button class="copy" onclick="copyLink()">📋 نسخ الرابط</button>
+  <button class="more" onclick="shareMore()">مشاركة أخرى</button>
+</div>
 <footer>صنع بواسطة <span>طلال</span> 👑</footer>
+<script>
+var SITE = 'https://sanhoritalal-glitch.github.io/my-website/';
+var MSG = 'العب معي 🎮 ألعاب طلال: ' + SITE;
+function shareWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent(MSG), '_blank'); }
+function shareMore(){ if (navigator.share) { navigator.share({ title: 'ألعاب طلال 🎮', text: 'العب معي 🎮', url: SITE }); } else { copyLink(); } }
+function copyLink(){ if (navigator.clipboard) { navigator.clipboard.writeText(SITE).then(function(){ alert('تم نسخ الرابط ✅'); }); } else { prompt('انسخ الرابط:', SITE); } }
+fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/views').then(function(r){ return r.json(); }).then(function(d){ document.getElementById('views').innerText = d.value; }).catch(function(){ document.getElementById('views').innerText = '—'; });
+</script>
 </body>
 </html>
