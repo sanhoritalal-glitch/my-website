@@ -3,15 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قشر البطاطس</title>
+<title>قشر البطاطس - ألعاب طلال</title>
+<meta name="description" content="لعبة قشر البطاطس: اقشر، اجمع الكوينز، اشتري مقشرات وارفع مستواك — وتحدى أصحابك!">
+<meta property="og:title" content="🥔 قشر البطاطس">
+<meta property="og:description" content="اقشر البطاطس، اجمع الكوينز، اشتري مقشرات وارفع مستواك!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sanhoritalal-glitch.github.io/my-website/games/peel-potato/">
+<meta name="theme-color" content="#1a0f02">
 <style>
-body{background:#1a0f02;color:#fff;text-align:center;font-family:sans-serif}
+body{background:#1a0f02;color:#fff;text-align:center;font-family:sans-serif;padding:10px 10px 30px}
 .pill{background:#fff1c9;color:#7a4a00;padding:8px 14px;border-radius:999px;font-weight:900;display:inline-block;margin:5px}
-#potato{font-size:180px;cursor:pointer}
+#potato{font-size:170px;cursor:pointer;user-select:none}
 .card{background:#fff;color:#222;border-radius:18px;padding:12px;display:inline-block;min-width:110px;margin:5px}
 button{border:none;border-radius:999px;padding:13px 20px;font-weight:900;font-size:16px;cursor:pointer}
-#peelBtn{background:#ff9d00;color:#fff;width:280px;font-size:20px}
+#peelBtn{background:#ff9d00;color:#fff;width:280px;max-width:90%;font-size:20px}
 a.back{color:#ffd84d;text-decoration:none;display:inline-block;margin-top:16px}
+.leader{background:rgba(255,255,255,.08);border:1px solid #7a4a00;border-radius:16px;padding:10px 14px;max-width:320px;margin:12px auto;font-size:14px}
+.leader input{border:none;border-radius:10px;padding:8px;font-size:15px;text-align:center;width:150px}
+.sharebtn{background:#25d366;color:#fff;margin-top:12px}
 </style>
 </head>
 <body>
@@ -27,17 +36,27 @@ a.back{color:#ffd84d;text-decoration:none;display:inline-block;margin-top:16px}
 <br><br>
 <button onclick="resetGame()" style="background:#444;color:#fff">🔄 إعادة من جديد</button>
 <br>
+<div class="leader">
+  <div>اسم اللاعب: <input id="playerName" placeholder="اكتب اسمك" maxlength="20" oninput="saveName()"></div>
+  <div style="margin-top:8px">🏆 أفضل نتيجة: <b id="bestName">—</b></div>
+</div>
+<button class="sharebtn" onclick="shareScore()">📢 تحدى أصحابك وشارك نتيجتك</button>
+<br>
 <a class="back" href="../../">← العودة للصفحة الرئيسية</a>
 <script>
-var coins=0, peeled=0, perClick=1, level=1, best=0, bought={};
-function load(){ try{ var s=JSON.parse(localStorage.getItem('peelPotato')); if(s){ coins=s.coins||0; peeled=s.peeled||0; perClick=s.perClick||1; level=s.level||1; best=s.best||0; bought=s.bought||{}; } }catch(e){} }
-function save(){ try{ localStorage.setItem('peelPotato', JSON.stringify({coins:coins,peeled:peeled,perClick:perClick,level:level,best:best,bought:bought})); }catch(e){} }
+var coins=0, peeled=0, perClick=1, level=1, best=0, bestName='', playerName='', bought={};
+var SITE='https://sanhoritalal-glitch.github.io/my-website/games/peel-potato/';
+function load(){ try{ var s=JSON.parse(localStorage.getItem('peelPotato')); if(s){ coins=s.coins||0; peeled=s.peeled||0; perClick=s.perClick||1; level=s.level||1; best=s.best||0; bought=s.bought||{}; bestName=s.bestName||''; playerName=s.playerName||''; } }catch(e){} }
+function save(){ try{ localStorage.setItem('peelPotato', JSON.stringify({coins:coins,peeled:peeled,perClick:perClick,level:level,best:best,bought:bought,bestName:bestName,playerName:playerName})); }catch(e){} }
 function playSound(){ try{ var c=new (window.AudioContext||window.webkitAudioContext)(); var o=c.createOscillator(); var g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=500; g.gain.value=0.2; o.start(); o.stop(c.currentTime+0.08);}catch(e){} }
-function update(){ document.getElementById('coins').innerText=coins; document.getElementById('count').innerText=peeled; document.getElementById('level').innerText=level; document.getElementById('perClick').innerText=perClick; document.getElementById('best').innerText=best; ['b1','b2'].forEach(function(id){ var b=document.getElementById(id); if(b && bought[id]){ b.disabled=true; b.innerText='تم ✅'; } }); }
-function peel(){ playSound(); coins+=perClick; peeled+=1; if(peeled>best) best=peeled; if(peeled%10==0){ level+=1; document.getElementById('msg').innerText='مستوى جديد! 🎉'; } else { document.getElementById('msg').innerText='أيوااا كدا! 🔥'; } update(); save(); }
+function update(){ document.getElementById('coins').innerText=coins; document.getElementById('count').innerText=peeled; document.getElementById('level').innerText=level; document.getElementById('perClick').innerText=perClick; document.getElementById('best').innerText=best; document.getElementById('bestName').innerText = best + (bestName ? ' — ' + bestName : ''); ['b1','b2'].forEach(function(id){ var b=document.getElementById(id); if(b && bought[id]){ b.disabled=true; b.innerText='تم ✅'; } }); }
+function saveName(){ playerName=document.getElementById('playerName').value; if(best>0){ bestName=playerName; } save(); update(); }
+function peel(){ playSound(); coins+=perClick; peeled+=1; if(peeled>best){ best=peeled; bestName=playerName; } if(peeled%10==0){ level+=1; document.getElementById('msg').innerText='مستوى جديد! 🎉'; } else { document.getElementById('msg').innerText='أيوااا كدا! 🔥'; } update(); save(); }
 function buy(cost,power,id){ if(bought[id]) return; if(coins>=cost){ coins-=cost; perClick+=power; bought[id]=true; playSound(); document.getElementById(id).disabled=true; document.getElementById(id).innerText='تم ✅'; update(); save(); } else { document.getElementById('msg').innerText='كوينزك ما كافية!'; } }
 function resetGame(){ if(confirm('متأكد تمسح كل شيء وتبدأ من جديد؟')){ localStorage.removeItem('peelPotato'); location.reload(); } }
-load(); update();
+function shareScore(){ var msg='أنا قشرت ' + peeled + ' بطاطسة في لعبة قشر البطاطس 🥔🔥 تقدر تغلبني؟ ' + SITE; window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+load(); document.getElementById('playerName').value = playerName; update();
+fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/potato-plays').catch(function(){});
 </script>
 </body>
 </html>
