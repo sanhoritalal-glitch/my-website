@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ألعاب طلال 🎮</title>
-<meta name="description" content="ألعاب طلال — ألعاب مجانية تلعبها مباشرة من المتصفح: تخمين الرقم وقشر البطاطس. العب، اجمع الكوينز وتحدى أصحابك!">
+<meta name="description" content="ألعاب طلال — ألعاب مجانية تلعبها مباشرة من المتصفح: تخمين الرقم، قشر البطاطس، ورتب الألوان!">
 <meta property="og:title" content="ألعاب طلال 🎮">
-<meta property="og:description" content="العب تخمين الرقم وقشر البطاطس مجاناً من المتصفح — وتحدى أصحابك!">
+<meta property="og:description" content="العب تخمين الرقم وقشر البطاطس ورتب الألوان مجاناً من المتصفح — وتحدى أصحابك!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sanhoritalal-glitch.github.io/my-website/">
 <meta property="og:locale" content="ar_SA">
@@ -14,51 +14,28 @@
 <meta name="theme-color" content="#12002b">
 <style>
 * { box-sizing: border-box; }
-body {
-  margin: 0; min-height: 100vh; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif;
-  background: linear-gradient(-45deg, #12002b, #1b0b3b, #06283d, #2b0a2e);
-  background-size: 400% 400%; animation: bg 14s ease infinite;
-  padding: 28px 16px 40px; text-align: center;
-}
+body { margin: 0; min-height: 100vh; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; background: linear-gradient(-45deg, #12002b, #1b0b3b, #06283d, #2b0a2e); background-size: 400% 400%; animation: bg 14s ease infinite; padding: 28px 16px 40px; text-align: center; }
 @keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 header { margin-bottom: 22px; }
-h1 {
-  font-size: 34px; margin: 0 0 6px; color: #ffd84d;
-  text-shadow: 0 0 18px rgba(255,216,77,.6);
-}
+h1 { font-size: 34px; margin: 0 0 6px; color: #ffd84d; text-shadow: 0 0 18px rgba(255,216,77,.6); }
 .sub { color: #cfd6ff; font-size: 15px; }
 .stats { margin-top: 10px; font-size: 13px; color: #9fb0d8; }
-.grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 18px; max-width: 760px; margin: 0 auto;
-}
-.card {
-  display: block; text-decoration: none; color: inherit; position: relative; overflow: hidden;
-  border-radius: 22px; padding: 26px 18px 22px;
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
-  backdrop-filter: blur(6px);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; max-width: 760px; margin: 0 auto; }
+.card { display: block; text-decoration: none; color: inherit; position: relative; overflow: hidden; border-radius: 22px; padding: 26px 18px 22px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(6px); transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
 .card:hover, .card:active { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0,0,0,.45); border-color: #ffd84d; }
 .card .emoji { font-size: 66px; display: block; animation: float 3s ease-in-out infinite; }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
 .card h2 { margin: 12px 0 6px; font-size: 22px; color: #fff; }
 .card p { margin: 0 0 16px; font-size: 14px; color: #cfd6ff; line-height: 1.7; min-height: 44px; }
-.play {
-  display: inline-block; border-radius: 999px; padding: 11px 26px; font-weight: 800; font-size: 15px;
-  background: linear-gradient(90deg, #ff9d00, #ffd84d); color: #3a2400;
-  box-shadow: 0 6px 18px rgba(255,157,0,.4);
-}
+.play { display: inline-block; border-radius: 999px; padding: 11px 26px; font-weight: 800; font-size: 15px; background: linear-gradient(90deg, #ff9d00, #ffd84d); color: #3a2400; box-shadow: 0 6px 18px rgba(255,157,0,.4); }
 .card.pink .play { background: linear-gradient(90deg, #ff2d55, #ff7aa2); color: #fff; box-shadow: 0 6px 18px rgba(255,45,85,.4); }
 .card.pink:hover, .card.pink:active { border-color: #ff7aa2; }
+.card.purple .play { background: linear-gradient(90deg, #7C3AED, #a78bfa); color: #fff; box-shadow: 0 6px 18px rgba(124,58,237,.4); }
+.card.purple:hover, .card.purple:active { border-color: #a78bfa; }
 .share { margin: 26px auto 0; max-width: 760px; }
 .share h3 { font-size: 17px; color: #ffd84d; margin: 0 0 10px; }
-.share button {
-  border: none; cursor: pointer; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 15px;
-  margin: 5px; color: #fff; background: #25d366;
-}
+.share button { border: none; cursor: pointer; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 15px; margin: 5px; color: #fff; background: #25d366; }
 .share button.copy { background: #3b4a6b; }
-.share button.wa { background: #25d366; }
 .share button.more { background: #5b46c9; }
 footer { margin-top: 28px; color: #9fb0d8; font-size: 13px; }
 footer span { color: #ffd84d; }
@@ -83,10 +60,16 @@ footer span { color: #ffd84d; }
     <p>اقشر البطاطس، اجمع الكوينز، اشتري مقشرات وارفع مستواك!</p>
     <span class="play">العب الآن</span>
   </a>
+  <a class="card purple" href="games/color-sort/">
+    <span class="emoji">🎨</span>
+    <h2>رتب الألوان</h2>
+    <p>انقل الألوان بين الأنابيب ورتب كل لون في أنبوب واحد 🧊</p>
+    <span class="play">العب الآن</span>
+  </a>
 </div>
 <div class="share">
   <h3>📢 عجبك الموقع؟ شاركه مع أصحابك</h3>
-  <button class="wa" onclick="shareWhatsApp()">واتساب</button>
+  <button onclick="shareWhatsApp()">واتساب</button>
   <button class="copy" onclick="copyLink()">📋 نسخ الرابط</button>
   <button class="more" onclick="shareMore()">مشاركة أخرى</button>
 </div>
