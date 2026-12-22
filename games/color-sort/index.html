@@ -76,7 +76,7 @@ function render(){
   for(var i = 0; i < tubes.length; i++){
     var d = document.createElement('div');
     d.className = 'tube' + (i === selected ? ' selected' : '');
-    (function(idx){ d.onclick = function(){ clickTube(idx); }; })(i);
+    d.setAttribute('data-i', i);
     for(var j = 0; j < tubes[i].length; j++){
       var c = document.createElement('div');
       c.className = 'color';
@@ -111,8 +111,11 @@ function makePuzzle(){
 function snapshot(){ return JSON.stringify(tubes); }
 function restore(s){ tubes = JSON.parse(s); }
 
+function sameColor(arr){ for(var k = 1; k < arr.length; k++) if(arr[k] !== arr[0]) return false; return true; }
+
 function clickTube(i){
-  getAudio();
+  if(isNaN(i) || i < 0 || i >= tubes.length) return;
+  try { getAudio(); } catch(e) {}
   if(selected === -1){
     if(tubes[i].length === 0){ say('الأنبوب فاضي — اختر أنبوب فيه ألوان'); return; }
     if(tubes[i].length === 4 && sameColor(tubes[i])){ say('الأنبوب ده مرتب خلاص ✅'); return; }
@@ -135,8 +138,6 @@ function clickTube(i){
   selected = -1; moves++;
   soundMove(); render(); say('نقلنا ' + mv + ' 🎯'); checkWin();
 }
-
-function sameColor(arr){ for(var k = 1; k < arr.length; k++) if(arr[k] !== arr[0]) return false; return true; }
 
 function undo(){
   if(history.length === 0){ say('ما في حركة للرجوع ليها'); return; }
@@ -167,6 +168,13 @@ function shareWin(){
   var msg = 'رتبت الألوان المرحلة ' + level + ' في ' + moves + ' حركة 🎨🔥 تقدر تغلبني؟ ' + SITE;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
+
+// نقر واحد على الحاوية كلها (توكيل) — أضمن على الموبايل من ربط كل أنبوب لوحده
+document.getElementById('tubes').addEventListener('click', function(e){
+  var t = e.target;
+  while(t && t !== this && !(t.classList && t.classList.contains('tube'))) t = t.parentNode;
+  if(t && t !== this && t.getAttribute) clickTube(parseInt(t.getAttribute('data-i'), 10));
+});
 
 makePuzzle(); render();
 fetch('https://abacus.jasoncameron.dev/hit/talal-sanhori-games/color-sort-plays').catch(function(){});
