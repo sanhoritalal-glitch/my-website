@@ -20,7 +20,7 @@ body{margin:0;background:#1a0b2e;font-family:system-ui,sans-serif;color:white;te
 .score-box b{font-size:24px;color:#FFD700;display:block}
 #msg{font-weight:900;font-size:17px;color:#7CFFB2;min-height:28px;margin:8px 0}
 #tubes{background:#fff;border-radius:20px;padding:16px 6px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:420px;margin:0 auto}
-.tube{width:52px;height:165px;border:3px solid #333;border-top:none;border-radius:0 0 22px 22px;background:#f0f0f0;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:center;padding:5px 3px 6px;cursor:pointer}
+.tube{width:52px;height:165px;border:3px solid #333;border-top:none;border-radius:0 0 22px 22px;background:#f0f0f0;display:flex;flex-direction:column-reverse;justify-content:flex-start;align-items:center;padding:5px 3px 6px;cursor:pointer;touch-action:manipulation}
 .tube.selected{transform:translateY(-12px);border-color:#FFD700;box-shadow:0 0 0 3px #FFD700;background:#FFF8DC}
 .color{width:40px;height:32px;border-radius:7px;margin:1px 0;border:1px solid rgba(0,0,0,.3)}
 .btns{display:flex;gap:10px;justify-content:center;max-width:420px;margin:14px auto}
@@ -52,6 +52,8 @@ var COLORS = ['#FF4D6D','#FFD700','#00C9A7','#4D96FF','#9B5DE5'];
 var tubes = [], selected = -1, moves = 0, score = 0, level = 1, history = [];
 var soundOn = true, audioCtx = null;
 var SITE = 'https://sanhoritalal-glitch.github.io/my-website/games/color-sort/';
+
+function say(t){ document.getElementById('msg').innerText = t; }
 
 function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
 function clink(freq, delay){
@@ -92,7 +94,7 @@ function newGame(){
   level++;
   makePuzzle();
   moves = 0; history = []; selected = -1;
-  document.getElementById('msg').innerText = 'مرحلة جديدة! رتب الألوان 🎯';
+  say('مرحلة جديدة! رتب الألوان 🎯');
   render();
 }
 function nextLevel(){ document.getElementById('win').classList.remove('show'); newGame(); }
@@ -112,17 +114,18 @@ function restore(s){ tubes = JSON.parse(s); }
 function clickTube(i){
   getAudio();
   if(selected === -1){
-    if(tubes[i].length === 0) return;
-    if(tubes[i].length === 4 && sameColor(tubes[i])) return;
+    if(tubes[i].length === 0){ say('الأنبوب فاضي — اختر أنبوب فيه ألوان'); return; }
+    if(tubes[i].length === 4 && sameColor(tubes[i])){ say('الأنبوب ده مرتب خلاص ✅'); return; }
     selected = i; render(); soundSelect();
+    say('اخترت الأنبوب — دوس على أنبوب تاني');
     return;
   }
-  if(selected === i){ selected = -1; render(); return; }
+  if(selected === i){ selected = -1; render(); say('ألغينا الاختيار'); return; }
   var from = tubes[selected], to = tubes[i];
   if(from.length === 0){ selected = -1; render(); return; }
-  if(to.length === 4){ clink(900, 0); selected = i; render(); return; }
+  if(to.length === 4){ clink(900, 0); selected = i; render(); say('الأنبوب ده مليان — اختر أنبوب تاني'); return; }
   var top = from[from.length - 1];
-  if(to.length > 0 && to[to.length - 1] !== top){ clink(900, 0); selected = i; render(); return; }
+  if(to.length > 0 && to[to.length - 1] !== top){ clink(900, 0); selected = i; render(); say('ما ينفع: اللون لازم يطابق اللي فوق أو يكون الأنبوب فاضي'); return; }
   var count = 1;
   for(var k = from.length - 2; k >= 0 && from[k] === top; k--) count++;
   var space = 4 - to.length;
@@ -130,16 +133,16 @@ function clickTube(i){
   history.push(snapshot());
   for(var m = 0; m < mv; m++) to.push(from.pop());
   selected = -1; moves++;
-  soundMove(); render(); checkWin();
+  soundMove(); render(); say('نقلنا ' + mv + ' 🎯'); checkWin();
 }
 
 function sameColor(arr){ for(var k = 1; k < arr.length; k++) if(arr[k] !== arr[0]) return false; return true; }
 
 function undo(){
-  if(history.length === 0){ document.getElementById('msg').innerText = 'ما في حركة للرجوع ليها'; return; }
+  if(history.length === 0){ say('ما في حركة للرجوع ليها'); return; }
   restore(history.pop());
   moves = Math.max(0, moves - 1); selected = -1;
-  document.getElementById('msg').innerText = 'تراجعنا حركة ↩';
+  say('تراجعنا حركة ↩');
   render();
 }
 
@@ -158,7 +161,7 @@ function checkWin(){
   }
 }
 
-function addTube(){ history.push(snapshot()); tubes.push([]); selected = -1; soundMove(); render(); }
+function addTube(){ history.push(snapshot()); tubes.push([]); selected = -1; soundMove(); render(); say('زدنا أنبوب فاضي 🫙'); }
 
 function shareWin(){
   var msg = 'رتبت الألوان المرحلة ' + level + ' في ' + moves + ' حركة 🎨🔥 تقدر تغلبني؟ ' + SITE;
