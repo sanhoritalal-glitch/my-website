@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وظائف عن بعد - سنهوري</title>
+<meta name="description" content="دليل عربي مختار لمواقع الوظائف عن بعد: منظمات الأمم المتحدة، برمجة، فريلانس، ووظائف غير تقنية.">
+<meta property="og:title" content="🌍 وظائف عن بعد">
+<meta property="og:description" content="دليل عربي لمواقع العمل عن بعد — اختار من 20 موقعاً">
+<meta property="og:url" content="https://talal-sanhori.github.io/talal_games/remote-jobs/">
+<meta name="theme-color" content="#071a2b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#0e2f4a 0%,#071a2b 55%,#030b14 100%);font-family:'Segoe UI',Tahoma,system-ui,sans-serif;color:#fff;padding:18px 14px 34px}
+.wrap{max-width:720px;margin:0 auto}
+header{text-align:center;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:26px;color:#59d8ff}
+.sub{color:#a9c4de;font-size:14px}
+.search{width:100%;border:1px solid #ffffff22;background:#ffffff10;color:#fff;border-radius:14px;padding:13px 16px;font-size:16px;font-family:inherit;margin:14px 0 10px}
+.search::placeholder{color:#8fa8c2}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid #ffffff22;background:#ffffff0d;color:#cfe4f5;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.filters button.on{background:#59d8ff;color:#04202e;border-color:#59d8ff}
+.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff18;border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;transition:border-color .2s,transform .2s}
+.card:active{transform:scale(.99)}
+.card h3{margin:0 0 4px;font-size:18px;color:#fff}
+.card p{margin:0 0 8px;font-size:14px;color:#b9d1e6;line-height:1.7}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#0e4a63;color:#9fe8ff;margin-inline-end:6px}
+.tag.free{background:#14532d;color:#a7f3c0}
+.tip{margin-top:22px;background:#ffffff0a;border:1px solid #ffffff18;border-radius:18px;padding:16px}
+.tip h2{margin:0 0 10px;font-size:18px;color:#ffd84d}
+.tip li{font-size:14px;color:#c6d8e8;line-height:1.9}
+.tip ul{margin:0;padding-inline-start:20px}
+footer{text-align:center;color:#8fa8c2;font-size:13px;margin-top:22px}
+.back{color:#59d8ff;text-decoration:none;font-weight:700}
+.empty{color:#8fa8c2;text-align:center;padding:28px 0;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🌍 وظائف عن بعد</h1>
+<div class="sub">20 موقعاً مختاراً — اضغط الفئة أو ابحث بالاسم</div>
+</header>
+
+<input class="search" id="q" placeholder="ابحث: إنسانية، برمجة، فريلانس..." oninput="draw()">
+<div class="filters" id="filters"></div>
+<div id="list"></div>
+<div class="empty" id="empty">ما في نتائج — جرب كلمة ثانية</div>
+
+<div class="tip">
+<h2>💡 نصائح سريعة</h2>
+<ul>
+<li>اكتب سيرة بالإنكليزي قصيرة وواضحة، وملف LinkedIn برابط حسابك.</li>
+<li>الوظائف الإنسانية عن بعد (UN ومنظمات) أقل عدداً لكن تناسب خبرتك أكثر من غيرها.</li>
+<li>مواقع الفريلانس (Upwork) تحتاج حساباً وملفاً قوياً قبل أول عمل.</li>
+<li>انتبه لفرق التوقيت: عدد في الإعلان «توقيت العمل» قبل ما تتقدم.</li>
+<li>لا تدفع أي رسوم تسجيل — أي موقع يطلب فلوس منك للتوظيف غالباً نصب.</li>
+</ul>
+</div>
+
+<footer>ألعاب طلال — <a class="back" href="../">رجوع للصفحة الرئيسية</a></footer>
+</div>
+
+<script>
+var SITES=[
+ {n:'UN Talent', c:'إنسانية', u:'https://untalent.org/jobs/home-based', d:'وظائف الأمم المتحدة ووكالاتها، مع فلتر «عن بعد (home-based)». الأقرب لخبرتك في الطيران والأمن.'},
+ {n:'JobsCollider', c:'عامة', u:'https://jobscollider.com/remote-jobs', d:'آلاف الوظائف عن بعد من أكثر من 10 آلاف شركة حول العالم، تقنية وغير تقنية.'},
+ {n:'Career Vault', c:'عامة', u:'https://careervault.io/', d:'مئات الوظائف عن بعد جديدة كل يوم من صفحات الشركات — بدون تسجيل.'},
+ {n:'Remote OK', c:'عامة', u:'https://remoteok.com/', d:'من أشهر مواقع الوظائف عن بعد، يجمع من مصادر كثيرة ويعرض الرواتب.'},
+ {n:'Remotive', c:'عامة', u:'https://remotive.com/', d:'وظائف عن بعد مرتبة حسب المجال والتوقيت، وواجهة سهلة.'},
+ {n:'We Work Remotely', c:'عامة', u:'https://weworkremotely.com/', d:'من أقدم مواقع العمل عن بعد — برمجة، تسويق، دعم وتصميم.'},
+ {n:'Working Nomads', c:'عامة', u:'https://www.workingnomads.com/jobs', d:'وظائف عن بعد مقسمة حسب الفئة، مع نشرة بريدية يومية.'},
+ {n:'JustRemote', c:'عامة', u:'https://justremote.co', d:'وظائف عن بعد مصنفة: تطوير، تسويق، كتابة، دعم.'},
+ {n:'Remote 4 Me', c:'عامة', u:'https://remote4me.com/', d:'مجمع لوظائف عن بعد في المجالات التقنية وغير التقنية.'},
+ {n:'Remote.io', c:'عامة', u:'https://www.remote.io/', d:'مجمع وظائف عن بعد من عدة مواقع.'},
+ {n:'Remote Job Assistant', c:'غير تقني', u:'https://remotejobassistant.com/', d:'وظائف عن بعد لغير التقنيين ولكل من يغير مجاله — مناسب لو ما تبغى برمجة.'},
+ {n:'Skip the Drive', c:'غير تقني', u:'https://www.skipthedrive.com/', d:'وظائف عن بعد ودعم عملاء وخدمة زبائن.'},
+ {n:'Remotive Python', c:'برمجة', u:'https://www.remotepython.com/', d:'وظائف بايثون عن بعد — مناسب بعد ما تخلص دروس بايثون.'},
+ {n:'Remote AI Jobs', c:'برمجة', u:'https://www.moaijobs.com/remote-ai-jobs', d:'وظائف عن بعد في الذكاء الاصطناعي وعلوم البيانات.'},
+ {n:'Wellfound', c:'عامة', u:'https://wellfound.com/jobs', d:'وظائف شركات ناشئة — فلتر Job Type ثم Remote OK.'},
+ {n:'NODESK', c:'عامة', u:'https://nodesk.co/remote-jobs/', d:'وظائف ونشرة عن العمل عن بعد والرحالة الرقميين.'},
+ {n:'HigherEdJobs', c:'عامة', u:'https://www.higheredjobs.com/search/remote.cfm', d:'وظائف جامعات ومؤسسات تعليمية عن بعد.'},
+ {n:'Virtual Vocations', c:'عامة', u:'https://www.virtualvocations.com/', d:'دليل وظائف عن بعد كبير، مع فلاتر لبعض الدول.'},
+ {n:'Upwork', c:'فريلانس', u:'https://www.upwork.com', d:'أكبر سوق للمستقلين: كتابة، ترجمة عربي/إنجليزي، إدخال بيانات وغيرها.'},
+ {n:'Jobspresso', c:'عامة', u:'https://jobspresso.co/', d:'وظائف عن بعد مختارة ومفحوصة.'}
+];
+var CATS=['الكل','إنسانية','عامة','برمجة','فريلانس','غير تقني'];
+var cat='الكل';
+function buildFilters(){
+  var f=document.getElementById('filters'); f.innerHTML='';
+  for(var i=0;i<CATS.length;i++){
+    (function(c){
+      var b=document.createElement('button');
+      b.innerText=c; b.className=(c===cat?'on':'');
+      b.onclick=function(){ cat=c; buildFilters(); draw(); };
+      f.appendChild(b);
+    })(CATS[i]);
+  }
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function draw(){
+  var q=(document.getElementById('q').value||'').trim();
+  var box=document.getElementById('list'); box.innerHTML='';
+  var count=0;
+  for(var i=0;i<SITES.length;i++){
+    var s=SITES[i];
+    if(cat!=='الكل' && s.c!==cat) continue;
+    if(q && (s.n+' '+s.d+' '+s.c).indexOf(q)===-1) continue;
+    count++;
+    var a=document.createElement('a');
+    a.className='card'; a.href=s.u; a.target='_blank'; a.rel='noopener';
+    a.innerHTML='<h3>'+esc(s.n)+'</h3><p>'+esc(s.d)+'</p><span class="tag">'+esc(s.c)+'</span><span class="tag free">مجاني</span>';
+    box.appendChild(a);
+  }
+  document.getElementById('empty').style.display = count?'none':'block';
+}
+buildFilters(); draw();
+</script>
+</body>
+</html>
