@@ -6,11 +6,11 @@
 
 | اللعبة | الوصف | الرابط |
 |---|---|---|
-| 🧠 لغز اليوم | لغز ذكاء جديد كل يوم مع الحل — شاركه وتحدى أصحابك | [العب](https://sanhoritalal-glitch.github.io/riddles/) |
-| 🎁 تخمين الرقم | فكر في رقم من 1 لـ 10 وجربه في أقل محاولة | [العب](https://sanhoritalal-glitch.github.io/my-website/games/guess-number/) |
-| 🥔 قشر البطاطس | اقشر، اجمع الكوينز، اشتري مقشرات وارفع مستواك | [العب](https://sanhoritalal-glitch.github.io/my-website/games/peel-potato/) |
-| 🎨 رتب الألوان | انقل الألوان بين الأنابيب ورتب كل لون في أنبوب واحد | [العب](https://sanhoritalal-glitch.github.io/color-sort/) |
-| 🧩 لغز الكتل | حط القطع في الشبكة وكمل الصفوف والأعمدة — كم تجيب نقطة؟ | [العب](https://sanhoritalal-glitch.github.io/block-puzzle/) |
+| 🧠 لغز اليوم | لغز ذكاء جديد كل يوم مع الحل — شاركه وتحدى أصحابك | [العب](https://talal-sanhori.github.io/riddles/) |
+| 🎯 تخمين الرقم | فكر في رقم من 1 لـ 10 وجربه في أقل محاولة | [العب](https://talal-sanhori.github.io/talal_games/games/guess-number/) |
+| 🥔 قشر البطاطس | اقشر، اجمع الكوينز، اشتري مقشرات وارفع مستواك | [العب](https://talal-sanhori.github.io/talal_games/games/peel-potato/) |
+| 🎨 رتب الألوان | انقل الألوان بين الأنابيب ورتب كل لون في أنبوب واحد | [العب](https://talal-sanhori.github.io/color-sort/) |
+| 🧩 لغز الكتل | حط القطع في الشبكة وكمل الصفوف والأعمدة — كم تجيب نقطة؟ | [العب](https://talal-sanhori.github.io/block-puzzle/) |
 
 ## المميزات
 
@@ -25,4 +25,4 @@
 
 ## المطوّر
 
-طلال 👑 — مشاريع وتمارين برمجة، والمزيد من الألعاب جاي 🔥
+طلال سنهوري 👑 — مشاريع وتمارين برمجة، والمزيد من الألعاب جاي 🔥
