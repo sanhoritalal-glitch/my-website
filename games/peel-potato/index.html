@@ -8,7 +8,7 @@
 <meta property="og:title" content="🥔 قشر البطاطس">
 <meta property="og:description" content="اقشر البطاطس، اجمع الكوينز، اشتري مقشرات وارفع مستواك!">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sanhoritalal-glitch.github.io/my-website/games/peel-potato/">
+<meta property="og:url" content="https://talal-sanhori.github.io/talal_games/games/peel-potato/">
 <meta name="theme-color" content="#1a0f02">
 <style>
 body{background:#1a0f02;color:#fff;text-align:center;font-family:sans-serif;padding:10px 10px 30px}
@@ -45,7 +45,7 @@ a.back{color:#ffd84d;text-decoration:none;display:inline-block;margin-top:16px}
 <a class="back" href="../../">← العودة للصفحة الرئيسية</a>
 <script>
 var coins=0, peeled=0, perClick=1, level=1, best=0, bestName='', playerName='', bought={};
-var SITE='https://sanhoritalal-glitch.github.io/my-website/games/peel-potato/';
+var SITE='https://talal-sanhori.github.io/talal_games/games/peel-potato/';
 function load(){ try{ var s=JSON.parse(localStorage.getItem('peelPotato')); if(s){ coins=s.coins||0; peeled=s.peeled||0; perClick=s.perClick||1; level=s.level||1; best=s.best||0; bought=s.bought||{}; bestName=s.bestName||''; playerName=s.playerName||''; } }catch(e){} }
 function save(){ try{ localStorage.setItem('peelPotato', JSON.stringify({coins:coins,peeled:peeled,perClick:perClick,level:level,best:best,bought:bought,bestName:bestName,playerName:playerName})); }catch(e){} }
 function playSound(){ try{ var c=new (window.AudioContext||window.webkitAudioContext)(); var o=c.createOscillator(); var g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=500; g.gain.value=0.2; o.start(); o.stop(c.currentTime+0.08);}catch(e){} }
