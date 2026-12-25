@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مولد الشهادات - طلال سنهوري</title>
-<meta name="description" content="اصنع شهادة تقدير أو إتمام عربية وحملها صور PNG — 6 قوالب، بدون تسجيل.">
+<meta name="description" content="اصنع شهادة تقدير أو إتمام عربية وحملها صور PNG — 5 قوالب، بدون تسجيل.">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/certificate/">
 <meta name="theme-color" content="#0b1f3a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -60,7 +60,7 @@ footer a{color:#59d8ff;text-decoration:none;font-weight:700}
   </div>
 </div>
 <div style="margin-top:12px">
-  <label>القالب — 6 تصاميم مختلفة</label>
+  <label>القالب — 5 تصاميم مختلفة</label>
   <div class="themes" id="themes"></div>
 </div>
 <div class="cert-wrap"><canvas id="cv" width="1600" height="1131"></canvas></div>
@@ -80,7 +80,6 @@ var THEMES=[
   {id:'minimal',name:'أبيض بلا إطار', style:'minimal', bg1:'#ffffff',bg2:'#f7f8fa',ink:'#12233a',accent:'#12233a',accent2:'#c9a227',title:'شهادة إتمام'},
   {id:'hp',    name:'أزرق حديث', style:'hp',     bg1:'#ffffff',bg2:'#ffffff',ink:'#12233a',accent:'#1b3fd8',accent2:'#3f7bff',title:'شهادة إكمال الدورة'},
   {id:'agora', name:'أجراس ملونة', style:'agora', bg1:'#ffffff',bg2:'#ffffff',ink:'#1a1a1a',accent:'#f39200',accent2:'#00a0df',title:'CERTIFICATE'},
-  {id:'fair',  name:'معرض (أخضر وأحمر)', style:'fair', bg1:'#f7f4e8',bg2:'#efe9d6',ink:'#1c2b22',accent:'#b3241c',accent2:'#14261d',title:'CERTIFICATE'},
   {id:'night', name:'ليلي بنفسجي', style:'frame',  bg1:'#1a1140',bg2:'#2b1b63',ink:'#ffffff',accent:'#ffd84d',accent2:'#a78bfa',title:'شهادة إنجاز'}
 ];
 var theme=0;
@@ -118,8 +117,7 @@ function draw(){
   if(t.style==='frame') drawFrame(t,name,course,line,org,sign,date);
   else if(t.style==='minimal') drawMinimal(t,name,course,line,org,sign,date);
   else if(t.style==='hp') drawHP(t,name,course,line,org,sign,date);
-  else if(t.style==='agora') drawAgora(t,name,course,line,org,sign,date);
-  else drawFair(t,name,course,line,org,sign,date);
+  else drawAgora(t,name,course,line,org,sign,date);
 }
 
 /* 1) إطار مزخرف */
@@ -234,58 +232,6 @@ function drawAgora(t,name,course,line,org,sign,date){
   ctx.strokeStyle='#bbb'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(W/2-130,915); ctx.lineTo(W/2+130,915); ctx.stroke();
   ctx.fillStyle='#777'; ctx.font='400 20px Cairo, sans-serif'; ctx.fillText(line,W/2,960);
-}
-
-/* 5) معرض (أخضر وأحمر) - مستوحى من شهادة معرض جنوب السودان */
-function drawFair(t,name,course,line,org,sign,date){
-  var g=ctx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,t.bg1); g.addColorStop(1,t.bg2);
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  // الشريط الأخضر الداكن فوق عاليمين
-  ctx.fillStyle=t.accent2; ctx.fillRect(W-470,70,470,330);
-  ctx.fillStyle='#ffffff'; ctx.textAlign='right';
-  ctx.font='900 40px Cairo, sans-serif';
-  ctx.fillText('معرض التجارة والاستثمار',W-30,160);
-  ctx.fillText('للمنتجات السودانية',W-30,220);
-  ctx.font='700 26px Cairo, sans-serif';
-  ctx.fillText('جنوب السودان',W-30,275);
-  ctx.font='400 20px Cairo, sans-serif';
-  ctx.fillText(org, W-30, 330);
-  // الصق أحمر أسفل اليمين
-  ctx.fillStyle=t.accent; ctx.fillRect(W-470,620,470,440);
-  ctx.fillStyle='#ffffff'; ctx.textAlign='center';
-  ctx.font='700 26px Cairo, sans-serif';
-  ctx.fillText('الجهة المانحة',W-235,760);
-  ctx.font='900 34px Cairo, sans-serif';
-  ctx.fillText(org.length>18?org.slice(0,18)+'…':org,W-235,820);
-  ctx.font='400 24px Cairo, sans-serif';
-  ctx.fillText(date,W-235,940);
-  ctx.fillText(sign,W-235,990);
-  // رقم الشهادة أعلى اليسار
-  ctx.textAlign='left'; ctx.fillStyle='#4a5a4f'; ctx.font='400 22px Cairo, sans-serif';
-  ctx.fillText('Certificate No.  001 / 2026',70,120);
-  // منتصف: CERTIFICATE أجمر
-  ctx.textAlign='center';
-  ctx.fillStyle=t.accent; ctx.font='900 92px Cairo, sans-serif';
-  ctx.fillText('شهادة',780,260);
-  ctx.fillStyle='#1c2b22'; ctx.font='700 34px Cairo, sans-serif';
-  ctx.fillText('CERTIFICATE',780,320);
-  // النص
-  ctx.fillStyle='#2a3a30'; ctx.font='400 30px Cairo, sans-serif';
-  ctx.fillText(line,760,430);
-  // الاسم على خط منقط
-  var ns=fit(name,780,64,'900','Cairo, sans-serif');
-  ctx.fillStyle='#12241a'; ctx.font='900 '+ns+'px Cairo, sans-serif'; ctx.fillText(name,760,530);
-  ctx.strokeStyle='#8a9a8f'; ctx.lineWidth=3; ctx.setLineDash([6,10]);
-  ctx.beginPath(); ctx.moveTo(340,560); ctx.lineTo(1180,560); ctx.stroke(); ctx.setLineDash([]);
-  // الدورة
-  var cs=fit(course,780,44,'900','Cairo, sans-serif');
-  ctx.fillStyle=t.accent; ctx.font='900 '+cs+'px Cairo, sans-serif'; ctx.fillText(course,760,640);
-  // سطر الرعاة أسفل
-  ctx.fillStyle='#e9e3d2'; ctx.fillRect(70,1000,W-600,70);
-  ctx.fillStyle='#4a5a4f'; ctx.font='700 22px Cairo, sans-serif'; ctx.textAlign='left';
-  ctx.fillText('الرعاة  •  Sponsors',90,1044);
-  ctx.textAlign='center';
 }
 
 function download(){
