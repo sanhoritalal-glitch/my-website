@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولد الشهادات - طلال سنهوري</title>
+<meta name="description" content="اصنع شهادة تقدير أو إتمام عربية بخطوات بسيطة وحملها صورة PNG — بدون تسجيل.">
+<meta property="og:url" content="https://talal-sanhori.github.io/talal_games/certificate/">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#0f2440 0%,#081520 100%);min-height:100vh;color:#fff;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;padding:18px 14px 40px}
+.wrap{max-width:960px;margin:0 auto}
+header{text-align:center;margin-bottom:14px}
+h1{margin:0;font-size:26px;color:#ffd84d}
+.sub{color:#a9c4de;font-size:14px;margin-top:4px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin-top:14px}
+@media(max-width:680px){.panel{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:#bcd2e8;margin:8px 0 4px;font-weight:700}
+input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff26;background:#0c1c30;color:#fff;font-family:inherit;font-size:15px}
+.themes{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.th{border:2px solid transparent;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.th.on{border-color:#ffd84d}
+.cert-wrap{margin-top:16px;background:#0b1a2b;border:1px solid #ffffff18;border-radius:18px;padding:12px;text-align:center}
+canvas{width:100%;height:auto;border-radius:10px;display:block}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button.big{flex:1;min-width:160px;border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+.dl{background:linear-gradient(135deg,#ffd84d,#ff9d00);color:#2a1c00}
+.rst{background:#26364b;color:#dbe7f5}
+.hint{color:#8fa8c2;font-size:12px;margin-top:12px;text-align:center;line-height:1.8}
+footer{text-align:center;margin-top:22px;font-size:13px;color:#8fa8c2}
+footer a{color:#59d8ff;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🎓 مولد الشهادات</h1>
+  <div class="sub">اكتب الاسم والعنوان واختر القالب — وحمل شهادتك صورة PNG</div>
+</header>
+<div class="panel">
+  <div>
+    <label>اسم المتلقي</label>
+    <input id="name" value="طلال سعيد سنهوري" oninput="draw()">
+    <label>عنوان الشهادة</label>
+    <input id="course" value="دورة أمن الطيران الأساسية" oninput="draw()">
+    <label>نص الختام</label>
+    <input id="line" value="لإتمامه الدورة بتقدير ممتاز" oninput="draw()">
+  </div>
+  <div>
+    <label>الجهة المانحة</label>
+    <input id="org" value="مركز تدريب الخطوط الجوية السودانية" oninput="draw()">
+    <label>التوقيع (المنصب)</label>
+    <input id="sign" value="مدير مركز التدريب" oninput="draw()">
+    <label>التاريخ</label>
+    <input id="date" value="٢٥ ديسمبر ٢٠٢٦" oninput="draw()">
+  </div>
+</div>
+<div style="margin-top:12px">
+  <label>القالب</label>
+  <div class="themes" id="themes"></div>
+</div>
+<div class="cert-wrap"><canvas id="cv" width="1600" height="1131"></canvas></div>
+<div class="actions">
+  <button class="big dl" onclick="download()">⬇️ تحميل الشهادة PNG</button>
+  <button class="big rst" onclick="reset()">🔄 إعادة تعيين</button>
+</div>
+<p class="hint">كل شيء يحدث في متصفحك — بياناتك لا تُرسل لأي مكان. الدقة 1600×1131 (جاهزة للطباعة)</p>
+<footer>طلال سنهوري — <a href="../">صفحة الألعاب</a></footer>
+</div>
+<script>
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var W=1600,H=1131;
+var THEMES=[
+  {id:'gold', name:'ذهبي كلاسيك', bg1:'#fffdf6', bg2:'#f8f0dc', ink:'#2a2010', accent:'#b58a1e', accent2:'#e6c260', title:'شهادة تقدير'},
+  {id:'night', name:'ليلي بنفسجي', bg1:'#1a1140', bg2:'#2b1b63', ink:'#ffffff', accent:'#ffd84d', accent2:'#a78bfa', title:'شهادة إنجاز'},
+  {id:'green', name:'أخضر حديث', bg1:'#f4fbf7', bg2:'#e2f3e9', ink:'#0d2a1e', accent:'#127a58', accent2:'#3fb68b', title:'شهادة إتمام'}
+];
+var theme=0;
+function buildThemes(){
+  var box=document.getElementById('themes'); box.innerHTML='';
+  THEMES.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.className='th'+(i===theme?' on':'');
+    b.style.background='linear-gradient(135deg,'+t.accent+','+t.accent2+')';
+    b.style.color=(t.id==='night'?'#1a1140':'#fff');
+    b.innerText=t.name;
+    b.onclick=function(){ theme=i; buildThemes(); draw(); };
+    box.appendChild(b);
+  });
+}
+function fit(text,maxWidth,fontSize,family){
+  var size=fontSize;
+  while(size>18){ ctx.font='900 '+size+'px '+family; if(ctx.measureText(text).width<=maxWidth) break; size-=2; }
+  return size;
+}
+function draw(){
+  var t=THEMES[theme];
+  var name=document.getElementById('name').value||'—';
+  var course=document.getElementById('course').value||'';
+  var line=document.getElementById('line').value||'';
+  var org=document.getElementById('org').value||'';
+  var sign=document.getElementById('sign').value||'';
+  var date=document.getElementById('date').value||'';
+  ctx.clearRect(0,0,W,H);
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,t.bg1); g.addColorStop(1,t.bg2);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=t.accent; ctx.lineWidth=10; ctx.strokeRect(38,38,W-76,H-76);
+  ctx.strokeStyle=t.accent2; ctx.lineWidth=2.5; ctx.strokeRect(60,60,W-120,H-120);
+  function corner(x,y,sx,sy){
+    ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+    ctx.strokeStyle=t.accent; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(0,70); ctx.lineTo(0,0); ctx.lineTo(70,0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(40,40,10,0,Math.PI*2); ctx.fillStyle=t.accent2; ctx.fill();
+    ctx.restore();
+  }
+  corner(90,90,1,1); corner(W-90,90,-1,1); corner(90,H-90,1,-1); corner(W-90,H-90,-1,-1);
+  ctx.textAlign='center'; ctx.direction='rtl';
+  ctx.fillStyle=t.accent2; ctx.font='700 34px Cairo, sans-serif';
+  ctx.fillText('تتقدم بـ',W/2,210);
+  ctx.fillStyle=t.accent; ctx.font='700 96px Amiri, Cairo, serif';
+  ctx.fillText(t.title,W/2,320);
+  ctx.strokeStyle=t.accent2; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(W/2-220,360); ctx.lineTo(W/2+220,360); ctx.stroke();
+  ctx.fillStyle=t.ink; ctx.font='700 36px Cairo, sans-serif';
+  ctx.fillText('تُمنح هذه الشهادة إلى',W/2,440);
+  var ns=fit(name,1200,110,'Amiri, Cairo, serif');
+  ctx.fillStyle=t.accent; ctx.font='700 '+ns+'px Amiri, Cairo, serif';
+  ctx.fillText(name,W/2,570);
+  ctx.strokeStyle=t.accent2; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(300,610); ctx.lineTo(W-300,610); ctx.stroke();
+  var cs=fit(course,1200,58,'Cairo, sans-serif');
+  ctx.fillStyle=t.ink; ctx.font='700 '+cs+'px Cairo, sans-serif';
+  ctx.fillText(course,W/2,690);
+  ctx.fillStyle=t.ink; ctx.font='400 32px Cairo, sans-serif';
+  ctx.globalAlpha=.85; ctx.fillText(line,W/2,760); ctx.globalAlpha=1;
+  ctx.strokeStyle=t.accent; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(230,920); ctx.lineTo(530,920); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W-530,920); ctx.lineTo(W-230,920); ctx.stroke();
+  ctx.fillStyle=t.ink; ctx.font='700 28px Cairo, sans-serif';
+  ctx.fillText(org,380,970);
+  ctx.fillText(sign,W-380,970);
+  ctx.font='400 24px Cairo, sans-serif'; ctx.globalAlpha=.75;
+  ctx.fillText('الجهة المانحة',380,1008);
+  ctx.fillText('التوقيع',W-380,1008);
+  ctx.globalAlpha=1;
+  ctx.fillStyle=t.accent; ctx.font='700 30px Cairo, sans-serif';
+  ctx.fillText(date,W/2,1010);
+  ctx.fillStyle=t.accent2; ctx.globalAlpha=.25;
+  ctx.beginPath(); ctx.arc(W/2,150,46,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=1;
+}
+function download(){
+  var a=document.createElement('a');
+  a.download='شهادة-'+(document.getElementById('name').value||'شهادة')+'.png';
+  a.href=cv.toDataURL('image/png');
+  a.click();
+}
+function reset(){
+  ['name','course','line','org','sign','date'].forEach(function(id){ document.getElementById(id).value=''; });
+  draw();
+}
+buildThemes();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(draw); }
+draw();
+</script>
+</body>
+</html>
