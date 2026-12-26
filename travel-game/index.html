@@ -4,215 +4,272 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لعبة المسافر ✈️ - طلال سنهوري</title>
-<meta name="description" content="لعبة المسافر: أسئلة عن السفر والمطار — هل تعبر الكاونتر ولا توقع في الشرك؟">
+<meta name="description" content="لعبة المسافر: رحلة من شراء التذكرة لتوضيب الشنطة — الخطوة الأولى من مشروع العبور.">
 <meta property="og:title" content="✈️ لعبة المسافر">
-<meta property="og:description" content="أسئلة السفر والمطار — هل تنعدي الكاونتر؟">
+<meta name="og:description" content="رحلة من التذكرة للكاونتر — هل تعدّي؟">
 <meta property="og:url" content="https://talal-sanhori.github.io/talal_games/travel-game/">
 <meta name="theme-color" content="#0b4f7c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:linear-gradient(180deg,#0b4f7c 0%,#1f7fae 45%,#7ec8e3 100%);color:#fff;padding:16px 14px 30px}
-.wrap{max-width:520px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.title{font-size:20px;font-weight:900}
-.hearts{font-size:20px;letter-spacing:2px}
+body{margin:0;min-height:100vh;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:linear-gradient(180deg,#0b4f7c 0%,#1f7fae 45%,#7ec8e3 100%);color:#fff;padding:14px 12px 28px}
+.wrap{max-width:540px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.title{font-size:19px;font-weight:900}
+.hearts{font-size:19px;letter-spacing:2px}
 .hud{display:flex;gap:8px;justify-content:space-between;font-size:13px;font-weight:700;color:#e5f4ff;margin-bottom:6px}
-.barBox{background:rgba(255,255,255,.3);border-radius:10px;height:12px;margin-bottom:14px;overflow:hidden}
-.bar{background:linear-gradient(90deg,#ffd23f,#ff8a00);height:12px;border-radius:10px;width:0%;transition:width .3s;margin-inline-start:auto}
-.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:18px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
-.emoji{font-size:58px;animation:float 2.6s ease-in-out infinite}
+.barBox{background:rgba(255,255,255,.3);border-radius:10px;height:10px;margin-bottom:14px;overflow:hidden}
+.bar{background:linear-gradient(90deg,#ffd23f,#ff8a00);height:10px;border-radius:10px;width:0%;transition:width .3s;margin-inline-start:auto}
+.step-tag{font-size:13px;color:#d6efff;text-align:center;margin-bottom:6px}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:16px;text-align:center;backdrop-filter:blur(6px)}
+.emoji{font-size:52px;animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.q{font-size:20px;font-weight:800;line-height:1.7;margin-top:8px}
-.timer{margin-top:6px;font-size:13px;color:#cde9fb}
-button.opt{display:block;width:100%;padding:15px;margin-top:12px;font-size:16px;font-weight:700;border:none;border-radius:14px;background:#fff;color:#0b4f7c;text-align:right;font-family:inherit;box-shadow:0 4px 0 #083a5c50;transition:transform .08s}
+.q{font-size:19px;font-weight:800;line-height:1.7;margin-top:6px}
+.timer{margin-top:6px;font-size:12px;color:#cde9fb}
+button.opt{display:block;width:100%;padding:14px;margin-top:10px;font-size:16px;font-weight:700;border:none;border-radius:14px;background:#fff;color:#0b4f7c;text-align:right;font-family:inherit;box-shadow:0 4px 0 #083a5c50;transition:transform .08s}
 button.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #083a5c50}
-button.opt.ok{background:#1a9e4b;color:#fff;box-shadow:0 4px 0 #0d6b31}
-button.opt.bad{background:#d62828;color:#fff;box-shadow:0 4px 0 #8f1717}
-button.opt:disabled{opacity:.9}
-.why{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:12px;font-size:14px;line-height:1.7;display:none}
-.why.show{display:block}
-.end{text-align:center}
-.end h2{font-size:26px;margin:10px 0}
-.big{font-size:64px}
-.best{font-size:13px;color:#e5f4ff;margin-top:4px}
+button.opt:disabled{opacity:.85}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:right;padding:12px 14px;margin-top:8px;border-radius:14px;background:rgba(255,255,255,.9);color:#0b4f7c;border:2px solid transparent;font-family:inherit;font-size:15px;font-weight:700}
+.item.on{border-color:#ffd23f;background:#fff8dc}
+.item .kg{font-size:12px;color:#5b7b93;font-weight:400}
+.continue{margin-top:14px;width:100%;padding:14px;border:none;border-radius:14px;font-size:17px;font-weight:900;font-family:inherit;background:linear-gradient(135deg,#ffd23f,#ff9d00);color:#3a2400;cursor:pointer}
+.note{margin-top:10px;text-align:center;font-size:14px;color:#e5f4ff;min-height:20px}
+.end{text-align:center;padding:10px}
+.big{font-size:60px}
+.end h2{font-size:24px;margin:8px 0}
 .actions{display:flex;gap:10px;margin-top:14px}
 .actions button{flex:1;border:none;border-radius:14px;padding:14px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer}
 .again{background:linear-gradient(135deg,#ffd23f,#ff9d00);color:#3a2400}
 .share{background:#25d366;color:#fff}
-footer{text-align:center;margin-top:18px;font-size:12px;color:#dbeeff}
+.small{font-size:13px;color:#e5f4ff}
+footer{text-align:center;margin-top:16px;font-size:12px;color:#dbeeff}
 footer a{color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="title">✈️ لعبة المسافر</div><div class="hearts" id="hearts"></div></div>
-  <div class="hud"><div>النقاط: <span id="score">0</span></div><div>أحسن: <span id="best">0</span></div><div id="streakBox">🔥 <span id="streak">0</span></div></div>
+  <div class="top"><div class="title">✈️ لعبة المسافر</div><div class="hearts" id="hearts">❤️❤️❤️</div></div>
+  <div class="hud"><div>النقاط: <span id="score">0</span></div><div>أحسن: <span id="best">0</span></div><div>الخطوة: <span id="stage">1</span>/6</div></div>
   <div class="barBox"><div class="bar" id="bar"></div></div>
+  <div class="step-tag" id="tag">الخطوة 1: شراء التذكرة</div>
   <div class="card">
     <div class="emoji" id="emoji">✈️</div>
     <div class="q" id="q">...</div>
-    <div class="timer" id="timer"></div>
+    <div class="timer" id="hint"></div>
   </div>
   <div id="choices"></div>
-  <div class="why" id="why"></div>
+  <div class="note" id="note"></div>
   <div class="card end" id="end" style="display:none"></div>
   <footer>طلال سنهوري — <a href="../">صفحة الألعاب</a></footer>
 </div>
 
 <script>
-var QS=[
- {e:'🎫', q:'حتقطع تذكرتك كيف؟', o:[
+/* ================= حالة الرحلة ================= */
+var RUN = JSON.parse(localStorage.getItem('travelRun')||'null') || {
+  yellow:0, red:0, traps:[], weight:0, fromHotel:false,
+  hand:'', friend:'', bag:[]
+};
+var HEARTS = Number(localStorage.getItem('travelHearts')||3);
+var SCORE = Number(localStorage.getItem('travelScore')||0);
+var BEST = Number(localStorage.getItem('travelBest')||0);
+function saveRun(){ localStorage.setItem('travelRun', JSON.stringify(RUN)); }
+function saveScore(){ localStorage.setItem('travelHearts', String(HEARTS)); localStorage.setItem('travelScore', String(SCORE)); }
+
+/* ================= بيانات اللعبة ================= */
+var STAGES = [
+
+ // ---------- الخطوة 1: التذكرة ----------
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🎫', q:'حتقطع تذكرتك كيف؟', o:[
    {t:'براي من التطبيق وجوازي قدامي', ok:true},
-   {t:'كلفت زول وقلت ليهو اسمي بالتلفون', ok:false, why:'الاسم اتكتب من السمع — أي حرف غلط يوقفك عند الكاونتر'},
-   {t:'ناس المراسم بدون صورة جواز', ok:false, why:'ناس المراسم كتبوا الاسم من عندهم — لازم صورة الجواز'}
+   {t:'كلفت زول وقلت ليهو اسمي بالتلفون', ok:false, w:1, trap:'الاسم اتكتب من السمع — قد لا يطابق الجواز'} ,
+   {t:'ناس المراسم بدون صورة جواز', ok:false, w:1, trap:'ناس المراسم كتبوا الاسم من عندهم'}
  ]},
- {e:'👀', q:'راجعت الاسم والتاريخ في التذكرة؟', o:[
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'👀', q:'راجعت الاسم والتاريخ في التذكرة؟', o:[
    {t:'قارنتو بالجواز حرف حرف', ok:true},
-   {t:'شفتها سريع سريع', ok:false, why:'أغلبية الأخطاء في التذاكر حرف ناقص أو حرف زايد — السرعة تخفيها'},
-   {t:'ما راجعتها أصلاً', ok:false, why:'الغلطة مشت معاك للمطار وبتكلفك مقعدك'}
+   {t:'شفتها سريع سريع', ok:false, w:1, trap:'المراجعة السريعة تخفي حرفاً ناقصاً'},
+   {t:'ما راجعتها أصلاً', ok:false, w:1, trap:'لم تراجع التذكرة قبل السفر'}
  ]},
- {e:'🛂', q:'جوازك باقي ليهو كم وينتهي؟', o:[
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🛂', q:'جوازك باقي ليهو كم وينتهي؟', o:[
    {t:'أكتر من 6 شهور', ok:true},
-   {t:'4 شهور بس، لكن لسه ساري', ok:false, why:'كثير من الدول ما تسمح بدخول جواز باقي ليهو أقل من 6 شهور'},
-   {t:'ما شفت تاريخ الانتهاء', ok:false, why:'ما شفت صلاحية الجواز أصلاً — أول حاجة تتأكد منها'}
+   {t:'4 شهور بس، لكن لسه ساري', ok:false, w:1, trap:'جواز باقي ليهو أقل من 6 شهور'},
+   {t:'ما شفت تاريخ الانتهاء', ok:false, w:1, trap:'لم تنظر تاريخ انتهاء الجواز'}
  ]},
- {e:'🌙', q:'رحلتك الساعة 00:30 يوم 15 — تمشي المطار متين؟', o:[
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'🌙', q:'رحلتك الساعة 00:30 يوم 15 — تمشي المطار متين؟', o:[
    {t:'ليلة 14، قبل نص الليل', ok:true},
-   {t:'يوم 15 بالليل', ok:false, why:'00:30 يوم 15 معناه نص الليل اللي بين 14 و15 — مش ليلة 15'}
+   {t:'يوم 15 بالليل', ok:false, w:1, trap:'00:30 يوم 15 = ليلة 14'}
  ]},
- {e:'💸', q:'لقيت تذكرة رخيصة شديد، عملت شنو؟', o:[
+ { tag:'الخطوة 1: شراء التذكرة', type:'single', e:'💸', q:'لقيت تذكرة رخيصة شديد، عملت شنو؟', o:[
    {t:'قريت شاملة شنو قبل ما أدفع', ok:true},
-   {t:'شفت السعر بس وقطعت طوالي', ok:false, why:'التذكرة الرخيصة غالباً بدون شنطة كبيرة وبدون استرجاع'}
+   {t:'شفت السعر بس وقطعت طوالي', ok:false, w:1, trap:'التذكرة الرخيصة بدون شنطة كبيرة غالباً'}
  ]},
- {e:'🕒', q:'رحلة دولية — قبل السفر بـ كم ساعة توصل المطار؟', o:[
-   {t:'3 ساعات', ok:true},
-   {t:'ساعة واحدة', ok:false, why:'الكاونتر والتفتيش والإجراءات ياخدوا وقت — ساعة ما تكفي'}
+
+ // ---------- الخطوة 2: توضيب الشنطة ----------
+ { tag:'الخطوة 2: توضيب الشنطة', type:'single', e:'🏨', q:'قبل التوضيب: أنت قاعد وين؟', o:[
+   {t:'في البيت', ok:true, set:function(){ RUN.fromHotel=false; }},
+   {t:'في فندق', ok:true, set:function(){ RUN.fromHotel=true; }}
  ]},
- {e:'🧳', q:'الشنطة اللي بتشيلها معاك في الطيارة، شنو الممنوع فيها؟', o:[
-   {t:'سوائل أكثر من 100 مل', ok:true},
-   {t:'هاتفك وشاحنك', ok:false, why:'الهاتف والشاحن مسموحين في الشنطة المحمولة (أفضل من الشحن المسجل)'},
-   {t:'كتاب ومقص صغير', ok:false, why:'المقص ممنوع في المحمولة — الكتاب عادي'}
+ { tag:'الخطوة 2: توضيب الشنطة', type:'multi', e:'🧳', q:'شنو تحط في الشنطة الكبيرة (اللي تمشي تحت)؟',
+   hint:'اختار اللي تبيه — الوزن ما نعرضه ليك هنا', o:[
+   {t:'جلابية وبدلة وهدوم شتاء', kg:4.5, ok:true, bag:true},
+   {t:'عطر كبير 200 مل', kg:0.4, ok:true, bag:true},
+   {t:'عصير 1 لتر', kg:1.1, ok:true, bag:true},
+   {t:'مشروبات روحية مقفولة', kg:1.2, ok:true, bag:true},
+   {t:'سكين', kg:0.2, ok:true, bag:true},
+   {t:'مسدس لعبة', kg:0.3, ok:true, bag:true},
+   {t:'باور بانك وبطاريات إضافية', kg:0.5, ok:false, w:1, trap:'الباور بانك لازم يكون معاك فوق، مش في الشنطة الكبيرة', bag:true},
+   {t:'ألعاب نارية', kg:0.4, ok:false, w:2, trap:'ألعاب نارية — ممنوعة من الطيران', bag:true},
+   {t:'مسدس حقيقي', kg:0.9, ok:false, w:3, trap:'مسدس حقيقي — ممنوع في أي مكان', bag:true}
  ]},
- {e:'💺', q:'الطيارة تمتّح والكرسي اللي دفعته ليهو؟', o:[
-   {t:'أقعد فيهو ولا أخلي زولي ياخدو', ok:true},
-   {t:'أقعد في كرسي أغلى منه وأدفع القرق', ok:false, why:'الكرسي بالأرقام — لو قعدت في كرسي أغلى بتدفع الفرق'}
+ { tag:'الخطوة 2: توضيب الشنطة', type:'single', e:'👜', q:'عندك حق تشيل حاجة واحدة بس في يدك — تشيل شنو؟', o:[
+   {t:'اللابتوب بس', ok:true, set:function(){ RUN.hand='laptop'; }},
+   {t:'الشنطة الصغيرة بس', ok:true, set:function(){ RUN.hand='smallbag'; }},
+   {t:'الاثنين مع بعض', ok:false, w:1, trap:'شلت حاجتين في اليد والمسموح واحدة', set:function(){ RUN.hand='both'; }},
+   {t:'الاثنين وكيس زيادة', ok:false, w:1, trap:'شلت 3 حاجات في اليد', set:function(){ RUN.hand='both+'; }}
+ ]},
+ { tag:'الخطوة 2: توضيب الشنطة', type:'single', e:'🤝', q:'صديق جا وجاب ليك كيس مغلف وقال: ختو معاك سلمو لقريبي هناك — تعمل شنو؟', o:[
+   {t:'أرفض بأدب — ما بشيل حاجة ما عارفا', ok:true, set:function(){ RUN.friend='refused'; }},
+   {t:'أسألو شنو داخله قبل ما أوافق', ok:true, set:function(){ RUN.friend='asked'; }},
+   {t:'أقبل طوالي من غير سؤال', ok:false, w:2, trap:'قبلت كيس مجهول المحتوى من غير ما تسأل', set:function(){ RUN.friend='took'; }}
+ ]},
+ { tag:'الخطوة 2: توضيب الشنطة', type:'single', e:'🛍️', q:'الكيس الشفاف: شنو التحية الصح؟', o:[
+   {t:'كيس شفاف فيه عطر صغير معجون ودواء', ok:true, set:function(){ RUN.safeBag=true; }},
+   {t:'كيس شفاف فيه مسدس لعبة وأخده معاي للطيارة', ok:false, w:1, trap:'مسدس لعبة في المحمولة = إنذار في الجهاز', set:function(){ RUN.safeBag=false; }},
+   {t:'كيس غير شفاف فيه عصير كبير', ok:false, w:1, trap:'كيس غير شفاف وعصير كبير', set:function(){ RUN.safeBag=false; }},
+   {t:'سكين صغيرة في الشنطة الصغيرة', ok:false, w:1, trap:'سكين صغيرة في الشنطة الصغيرة (مكانها تحت)', set:function(){ RUN.safeBag=false; }}
  ]}
 ];
 
-var i=0, score=0, lives=3, streak=0, locked=false, timer=null, tleft=15;
-var best=Number(localStorage.getItem('travelBest')||0);
-var audioCtx=null;
+/* ================= المحرك ================= */
+var idx=0, selected=[], busy=false;
 
-function beep(f,d){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=f; g.gain.value=.12; o.start(); o.stop(audioCtx.currentTime+d); }catch(e){} }
-function sGood(){ beep(660,.1); setTimeout(function(){beep(880,.14);},110); }
-function sBad(){ beep(280,.2); setTimeout(function(){beep(180,.25);},200); }
+function render(){
+  document.getElementById('score').innerText=SCORE;
+  document.getElementById('best').innerText=BEST;
+  document.getElementById('hearts').innerText='❤️'.repeat(Math.max(HEARTS,0))+'🖤'.repeat(Math.max(3-HEARTS,0));
+  document.getElementById('bar').style.width=((idx/STAGES.length)*100)+'%';
+  document.getElementById('stage').innerText=Math.min(idx+1,STAGES.length);
 
-function shuffle(a){ for(var x=a.length-1;x>0;x--){ var y=Math.floor(Math.random()*(x+1)); var t=a[x]; a[x]=a[y]; a[y]=t; } return a; }
+  if(HEARTS<=0){ return gameOver(); }
+  if(idx>=STAGES.length){ return finish(); }
 
-function drawHUD(){
-  document.getElementById('score').innerText=score;
-  document.getElementById('best').innerText=best;
-  document.getElementById('streak').innerText=streak;
-  document.getElementById('hearts').innerText='❤️'.repeat(lives)+'🖤'.repeat(3-lives);
-  document.getElementById('bar').style.width=((i/QS.length)*100)+'%';
-}
-
-function show(){
-  if(i>=QS.length || lives<=0){ return finish(); }
-  locked=false;
-  var q=QS[i];
-  document.getElementById('emoji').innerText=q.e;
-  document.getElementById('q').innerText=q.q;
-  document.getElementById('why').className='why';
+  var s=STAGES[idx];
+  document.getElementById('tag').innerText=s.tag;
+  document.getElementById('emoji').innerText=s.e;
+  document.getElementById('q').innerText=s.q;
+  document.getElementById('hint').innerText=s.hint||'';
+  document.getElementById('note').innerText='';
   var box=document.getElementById('choices'); box.innerHTML='';
-  var opts=shuffle(q.o.slice());
-  opts.forEach(function(o){
-    var b=document.createElement('button');
-    b.className='opt'; b.innerText=o.t;
-    b.onclick=function(){ answer(o,b,a_); };
-    box.appendChild(b);
-  });
-  var a_=opts;
-  startTimer();
-  drawHUD();
+  selected=[]; busy=false;
+
+  if(s.type==='single'){
+    var opts=s.o.slice();
+    for(var i=opts.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=opts[i]; opts[i]=opts[j]; opts[j]=t; }
+    opts.forEach(function(o){
+      var b=document.createElement('button');
+      b.className='opt'; b.innerText=o.t;
+      b.onclick=function(){ pickSingle(o,b); };
+      box.appendChild(b);
+    });
+  } else {
+    s.o.forEach(function(o,k){
+      var b=document.createElement('button');
+      b.className='item';
+      b.innerHTML='<span>'+o.t+'</span><span class="kg">'+o.kg+' كغ</span>';
+      b.onclick=function(){ toggleItem(k,b); };
+      box.appendChild(b);
+    });
+    var c=document.createElement('button');
+    c.className='continue'; c.innerText='✅ خلصت التوضيب';
+    c.onclick=function(){ confirmMulti(); };
+    box.appendChild(c);
+  }
 }
 
-function startTimer(){
-  clearInterval(timer); tleft=15;
-  document.getElementById('timer').innerText='⏱ '+tleft+' ثانية';
-  timer=setInterval(function(){
-    tleft--; document.getElementById('timer').innerText='⏱ '+tleft+' ثانية';
-    if(tleft<=0){ clearInterval(timer); timeUp(); }
-  },1000);
-}
-function timeUp(){
-  if(locked) return; locked=true;
-  lives--; streak=0; sBad();
-  markAll(null);
-  after();
-}
-function markAll(chosen){
-  var btns=document.querySelectorAll('button.opt');
-  var q=QS[i];
-  for(var k=0;k<btns.length;k++){
-    var txt=btns[k].innerText;
-    for(var x=0;x<q.o.length;x++){
-      if(q.o[x].t===txt){ btns[k].disabled=true; if(q.o[x].ok) btns[k].classList.add('ok'); }
-    }
-  }
-  if(chosen===false){} 
-}
-function answer(o, btn){
-  if(locked) return; locked=true; clearInterval(timer);
-  var q=QS[i];
+function pickSingle(o,btn){
+  if(busy) return; busy=true;
   var btns=document.querySelectorAll('button.opt');
   for(var k=0;k<btns.length;k++) btns[k].disabled=true;
-  if(o.ok){
-    btn.classList.add('ok'); streak++; score += 10 + Math.min(streak,5)*2; sGood();
-    document.getElementById('why').innerHTML='<b>صح ✅</b>' + (o.why?('<br>'+o.why):''); 
+  if(o.set) o.set();
+  if(o.ok){ 
+    beep(760,.08);
   } else {
-    btn.classList.add('bad'); lives--; streak=0; sBad();
-    for(var k=0;k<btns.length;k++){ for(var x=0;x<q.o.length;x++){ if(q.o[x].ok && q.o[x].t===btns[k].innerText) btns[k].classList.add('ok'); } }
-    document.getElementById('why').innerHTML='<b>غلط ❌</b><br>'+(o.why||'');
+    RUN.yellow += (o.w||1);
+    RUN.traps.push(o.trap||o.t);
+    beep(300,.12);
   }
-  document.getElementById('why').className='why show';
-  after();
+  saveRun();
+  document.getElementById('note').innerText='سُجّل ✓';
+  setTimeout(function(){ idx++; render(); }, 700);
 }
-function after(){
-  if(score>best){ best=score; localStorage.setItem('travelBest',String(best)); }
-  drawHUD();
-  setTimeout(function(){ i++; show(); }, 1800);
+
+function toggleItem(k,btn){
+  var s=STAGES[idx], o=s.o[k];
+  var pos=selected.indexOf(k);
+  if(pos>=0){ selected.splice(pos,1); btn.classList.remove('on'); }
+  else { selected.push(k); btn.classList.add('on'); }
+}
+
+function confirmMulti(){
+  if(busy) return; busy=true;
+  var s=STAGES[idx];
+  selected.forEach(function(k){
+    var o=s.o[k];
+    if(o.bag) RUN.bag.push(o.t);
+    if(typeof o.kg==='number') RUN.weight += o.kg;
+    if(!o.ok){ RUN.yellow += (o.w||1); RUN.traps.push(o.trap||o.t); }
+  });
+  saveRun();
+  beep(700,.08);
+  document.getElementById('note').innerText='سُجّل ✓';
+  setTimeout(function(){ idx++; render(); }, 700);
 }
 
 function finish(){
   document.getElementById('choices').innerHTML='';
-  document.getElementById('why').className='why';
-  document.getElementById('q').innerText=''; document.getElementById('timer').innerText='';
-  document.getElementById('emoji').innerText='';
-  var e=document.getElementById('end'); e.style.display='block';
-  var pass = lives>0;
-  var html='<div class="big">'+(pass?'🛂✅':'❌')+'</div>';
-  html+='<h2>'+(pass?'عدّيت الكاونتر!':'ضيقت الكاونتر!')+'</h2>';
-  html+='<p>نقطتك: <b>'+score+'</b> — أحسن نتيجة: <b>'+best+'</b></p>';
-  html+='<p class="best">'+(pass?'ما وقعت في الشرك، المسافر المحترف!':'جرب مرة تانية وعدّي الكاونتر')+'</p>';
-  html+='<div class="actions"><button class="again" onclick="restart()">🔄 العب تاني</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
+  document.getElementById('end').style.display='block';
+  document.getElementById('tag').innerText='نهاية الخطوة 2';
+  document.getElementById('emoji').innerText='🧳';
+  document.getElementById('q').innerText='خلصت توضيب الشنطة';
+  document.getElementById('hint').innerText='';
+  var e=document.getElementById('end');
+  var html='<div class="big">🧳✈️</div>';
+  html+='<h2>تمام — الشنطة جاهزة</h2>';
+  html+='<p class="small">الوزن المسجل: '+RUN.weight.toFixed(1)+' كغ</p>';
+  html+='<p class="small">الخطوة الجاية: الكاونتر — هناك تظهر نتائج اختياراتك</p>';
+  html+='<div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button><button class="share" onclick="shareScore()">📢 شارك</button></div>';
   e.innerHTML=html;
-  if(pass) sGood(); else sBad();
+}
+
+function gameOver(){
+  document.getElementById('choices').innerHTML='';
+  document.getElementById('end').style.display='block';
+  document.getElementById('tag').innerText='قفلت الرحلة';
+  document.getElementById('q').innerText='';
+  document.getElementById('emoji').innerText='🥲';
+  var e=document.getElementById('end');
+  e.innerHTML='<div class="big">⛔</div><h2>قفلت الرحلة</h2><p class="small">كثرت الأخطاء — جرب من جديد</p><div class="actions"><button class="again" onclick="restart()">🔄 من جديد</button></div>';
 }
 
 function restart(){
-  i=0; score=0; lives=3; streak=0; locked=false;
+  localStorage.removeItem('travelRun');
+  localStorage.removeItem('travelHearts');
+  localStorage.removeItem('travelScore');
+  RUN={yellow:0,red:0,traps:[],weight:0,fromHotel:false,hand:'',friend:'',bag:[]};
+  HEARTS=3; SCORE=0; idx=0;
   document.getElementById('end').style.display='none';
-  show();
+  render();
 }
+
 function shareScore(){
-  var msg='لعبت لعبة المسافر ✈️ وجبت '+score+' نقطة — تقدر تعدّي الكاونتر؟ https://talal-sanhori.github.io/talal_games/travel-game/';
+  var msg='لعبت لعبة المسافر ✈️ — ${RUN.yellow} إنذار أصفر حتى الآن. تقدر تعبر الكاونتر؟ https://talal-sanhori.github.io/talal_games/travel-game/';
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 
-show();
+var audioCtx=null;
+function beep(f,d){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=f; g.gain.value=.1; o.start(); o.stop(audioCtx.currentTime+d); }catch(e){} }
+
+render();
 </script>
 </body>
 </html>
